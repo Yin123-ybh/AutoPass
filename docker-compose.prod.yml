@@ -1,0 +1,194 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: autopass-mysql
+    restart: unless-stopped
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      TZ: Asia/Shanghai
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-tgbot_verify}
+      MYSQL_USER: ${MYSQL_USER:-tgbot_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./deploy/mysql-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks:
+      - autopass_net
+
+  redis:
+    image: redis:7-alpine
+    container_name: autopass-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - autopass_net
+
+  vmq:
+    image: eclipse-temurin:8-jre
+    container_name: autopass-vmq
+    restart: unless-stopped
+    working_dir: /app
+    environment:
+      TZ: Asia/Shanghai
+    volumes:
+      - ./kamiFaka/vmq/vmq.war:/app/vmq.war:ro
+      - vmq_data:/root
+    command: ["java", "-Xms128m", "-Xmx384m", "-jar", "/app/vmq.war", "--server.port=9090"]
+    # 如需手机 V免签监控端直连，可按需通过 Nginx 反代或防火墙白名单放行，不建议裸露弱口令后台
+    expose:
+      - "9090"
+    networks:
+      - autopass_net
+
+  web-verify:
+    build: ./tgbot-verify
+    container_name: autopass-web-verify
+    restart: unless-stopped
+    command: ["python", "-u", "web_verify.py"]
+    environment:
+      TZ: Asia/Shanghai
+      PYTHONUNBUFFERED: "1"
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_USER: ${MYSQL_USER:-tgbot_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-tgbot_verify}
+      WEB_VERIFY_HOST: 0.0.0.0
+      WEB_VERIFY_PORT: "5001"
+      WEB_VERIFY_THREADS: "12"
+      WEB_VERIFY_MAX_CONCURRENCY: "12"
+      WEB_VERIFY_PER_SERVICE_LIMIT: "4"
+      WEB_VERIFY_TOKEN: ${WEB_VERIFY_TOKEN}
+    expose:
+      - "5001"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/healthz', timeout=5)"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - autopass_net
+
+  tgbot:
+    build: ./tgbot-verify
+    container_name: autopass-tgbot
+    restart: unless-stopped
+    command: ["python", "-u", "bot.py"]
+    environment:
+      TZ: Asia/Shanghai
+      PYTHONUNBUFFERED: "1"
+      SKIP_LOCAL_WEB_VERIFY: "1"
+      BOT_TOKEN: ${BOT_TOKEN}
+      CHANNEL_USERNAME: ${CHANNEL_USERNAME:-pk_oa}
+      CHANNEL_URL: ${CHANNEL_URL:-https://t.me/pk_oa}
+      ADMIN_USER_ID: ${ADMIN_USER_ID}
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_USER: ${MYSQL_USER:-tgbot_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-tgbot_verify}
+      WEB_VERIFY_TOKEN: ${WEB_VERIFY_TOKEN}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - autopass_net
+
+  kamifaka:
+    build: ./kamiFaka
+    container_name: autopass-kamifaka
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      TRUST_PROXY: "1"
+      DB_TYPE: ${KAMIFAKA_DB_TYPE:-Mysql}
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_USER: ${MYSQL_USER:-tgbot_user}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+      DB_DATABASE: ${KAMIFAKA_DB_NAME:-kamifaka}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      PUBLIC_WEB_URL: ${PUBLIC_WEB_URL}
+      CORS_ORIGINS: ${PUBLIC_WEB_URL}
+      RATELIMIT_STORAGE_URL: redis://redis:6379/0
+      VMQ_API_URL: http://vmq:9090
+      VMQ_API_KEY: ${VMQ_API_KEY}
+      # 内网直连回调：绕开公网 CDN / WAF 拦截，确保 V免签零延迟稳定回调发卡
+      VMQ_NOTIFY_URL: http://kamifaka:8000/notify/vmq
+      WEB_VERIFY_URL: http://web-verify:5001
+      WEB_VERIFY_TOKEN: ${WEB_VERIFY_TOKEN}
+    volumes:
+      - ./kamiFaka/public/images:/usr/src/app/public/images
+      - ./kamiFaka/public/sql:/usr/src/app/public/sql
+      - ./kamiFaka/public/backups:/usr/src/app/public/backups
+    expose:
+      - "8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      web-verify:
+        condition: service_healthy
+      vmq:
+        condition: service_started
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - autopass_net
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: autopass-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      # V免签手机监控端专用端口（建议修改默认后台密码并配合安全组限流）
+      - "${VMQ_PUBLIC_PORT:-9090}:9090"
+    volumes:
+      - ./deploy/nginx/autopass.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - kamifaka
+      - vmq
+    networks:
+      - autopass_net
+
+volumes:
+  mysql_data:
+  redis_data:
+  vmq_data:
+
+networks:
+  autopass_net:
+    driver: bridge

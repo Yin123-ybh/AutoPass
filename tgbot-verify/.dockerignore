@@ -1,0 +1,16 @@
+.git
+.venv
+venv
+env
+__pycache__
+*.py[cod]
+.env
+.env.*
+.credentials
+*.sql
+*.bak*
+*.db
+logs
+.DS_Store
+test_*.png
+test_*.pdf

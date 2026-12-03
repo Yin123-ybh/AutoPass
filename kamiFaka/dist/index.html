@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>AutoPass · 全球 AI 与流媒体官方教育通行证</title>
+<link rel="icon" href="/images/favicon.ico">
+<script src="/static/user/js/qrcode-lite.js"></script>
+<style>
+  /* ==================== DESIGN TOKENS (OBSIDIAN STUDIO & IVORY DAYLIGHT) ==================== */
+  :root, [data-theme="dark"] {
+    --bg: #07090e;
+    --bg-elevated: #0d1017;
+    --surface: #121621;
+    --surface-hover: #171c2b;
+    --surface-glass: rgba(13, 16, 23, 0.78);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --text: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-soft: rgba(59, 130, 246, 0.14);
+    --emerald: #10b981;
+    --emerald-soft: rgba(16, 185, 129, 0.14);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.14);
+    --danger: #f43f5e;
+    --danger-soft: rgba(244, 63, 94, 0.14);
+    --gold: #eab308;
+    --shadow-card: 0 20px 45px -15px rgba(0, 0, 0, 0.65);
+    --shadow-modal: 0 32px 72px -12px rgba(0, 0, 0, 0.82);
+    --hero-glow: radial-gradient(ellipse 65% 45% at 50% -10%, rgba(59, 130, 246, 0.16), transparent 70%);
+  }
+
+  [data-theme="light"] {
+    --bg: #f6f7fb;
+    --bg-elevated: #ffffff;
+    --surface: #ffffff;
+    --surface-hover: #f8fafc;
+    --surface-glass: rgba(255, 255, 255, 0.84);
+    --border: rgba(15, 23, 42, 0.08);
+    --border-strong: rgba(15, 23, 42, 0.16);
+    --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --text: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: rgba(37, 99, 235, 0.09);
+    --emerald: #059669;
+    --emerald-soft: rgba(5, 150, 105, 0.1);
+    --amber: #d97706;
+    --amber-soft: rgba(217, 119, 6, 0.1);
+    --danger: #e11d48;
+    --danger-soft: rgba(225, 29, 72, 0.09);
+    --gold: #ca8a04;
+    --shadow-card: 0 14px 34px -12px rgba(15, 23, 42, 0.08);
+    --shadow-modal: 0 28px 64px -12px rgba(15, 23, 42, 0.22);
+    --hero-glow: radial-gradient(ellipse 65% 45% at 50% -10%, rgba(37, 99, 235, 0.10), transparent 70%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Plus Jakarta Sans", "SF Pro Display", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background-color: var(--bg);
+    background-image: var(--hero-glow);
+    background-repeat: no-repeat;
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .mono {
+    font-family: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ==================== ANNOUNCEMENT RIBBON ==================== */
+  .ribbon {
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-elevated);
+    font-size: 12px;
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    text-align: center;
+  }
+  .ribbon strong { color: var(--emerald); font-weight: 600; margin-right: 6px; }
+
+  /* ==================== STICKY GLASS HEADER ==================== */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--surface-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.35), 0 4px 12px rgba(37,99,235,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+  .brand-name {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    border: 1px solid rgba(16, 185, 129, 0.22);
+  }
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 8px var(--emerald);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .nav-links a {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.16s ease;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--highlight);
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+  .btn-ghost:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-hover);
+  }
+  .btn-primary-sm {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    color: #fff;
+    background: var(--accent);
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.32);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.16s ease, transform 0.12s ease;
+  }
+  .btn-primary-sm:hover { background: var(--accent-hover); }
+  .btn-primary-sm:active { transform: scale(0.98); }
+
+  .icon-btn {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 0.16s ease, border-color 0.16s ease;
+  }
+  .icon-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
+  @media (max-width: 860px) {
+    .nav-links, .live-pill { display: none; }
+  }
+  @media (max-width: 480px) {
+    .nav { gap: 8px; }
+    .nav-actions { gap: 6px; }
+    .btn-ghost { padding: 7px 10px; font-size: 12px; }
+    .btn-primary-sm { padding: 7px 11px; font-size: 12px; }
+    .brand-name { font-size: 15.5px; }
+  }
+
+  /* ==================== ASYMMETRIC HERO (55 / 45) ==================== */
+  .hero {
+    padding: 56px 0 44px;
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (max-width: 920px) {
+    .hero { grid-template-columns: 1fr; padding: 36px 0 28px; gap: 28px; }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(59, 130, 246, 0.24);
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    margin-bottom: 16px;
+  }
+  .hero h1 .accent-text {
+    background: linear-gradient(120deg, #60a5fa 0%, #34d399 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  [data-theme="light"] .hero h1 .accent-text {
+    background: linear-gradient(120deg, #2563eb 0%, #059669 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-lead {
+    font-size: 15.5px;
+    color: var(--text-secondary);
+    max-width: 560px;
+    line-height: 1.72;
+    margin-bottom: 26px;
+  }
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .btn-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--accent);
+    border: 1px solid rgba(255,255,255,0.16);
+    box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.45);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.16s ease, transform 0.12s ease;
+  }
+  .btn-hero:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .btn-hero-sec {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--highlight);
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+  .btn-hero-sec:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+
+  .trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .trust-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 500;
+  }
+  .trust-item svg { color: var(--emerald); flex-shrink: 0; }
+
+  /* Hero Right: Interactive Savings & Pass Card */
+  .savings-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: var(--shadow-card), var(--highlight);
+    position: relative;
+  }
+  .sp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .sp-title { font-size: 13px; font-weight: 700; color: var(--text-secondary); letter-spacing: 0.02em; }
+  .sp-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding: 4px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    margin-bottom: 16px;
+  }
+  .sp-tab {
+    padding: 7px 6px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .sp-tab.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .sp-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .sp-box {
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+  }
+  .sp-box.highlight-box {
+    border-color: rgba(16, 185, 129, 0.35);
+    background: var(--emerald-soft);
+  }
+  .sp-label { font-size: 11.5px; color: var(--text-muted); margin-bottom: 4px; }
+  .sp-old { font-size: 19px; font-weight: 700; color: var(--text-secondary); text-decoration: line-through; }
+  .sp-new { font-size: 24px; font-weight: 800; color: var(--emerald); }
+  .sp-sub { font-size: 11.5px; color: var(--text-secondary); margin-top: 3px; }
+  .sp-saving-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+  }
+  .sp-saving-badge {
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  /* ==================== SECTION HEADERS ==================== */
+  .section { padding: 38px 0; }
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .sec-title {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .sec-sub {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+  .cag-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .cag-btn {
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+  .cag-btn.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  /* ==================== COLLECTIBLE PASS PRODUCT CARDS ==================== */
+  .pass-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 780px) {
+    .pass-grid { grid-template-columns: 1fr; }
+  }
+
+  .pass-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-card), var(--highlight);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+  }
+  .pass-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+  }
+
+  /* Custom Metallic Brand Artwork Banner */
+  .pass-visual {
+    position: relative;
+    height: 156px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #fff;
+    overflow: hidden;
+  }
+  .pass-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 88% 18%, rgba(255,255,255,0.20), transparent 52%);
+    pointer-events: none;
+  }
+  .theme-gemini { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #2563eb 100%); }
+  .theme-k12 { background: linear-gradient(135deg, #06281e 0%, #065f46 55%, #059669 100%); }
+  .theme-spotify { background: linear-gradient(135deg, #091912 0%, #14532d 55%, #16a34a 100%); }
+  .theme-boltnew { background: linear-gradient(135deg, #1a1033 0%, #4c1d95 55%, #7c3aed 100%); }
+  .theme-custom { background: linear-gradient(135deg, #111827 0%, #1f2937 55%, #374151 100%); }
+
+  .pv-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .pv-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(8px);
+  }
+  .pv-retail {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .pv-bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .pv-brand-title {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+  .pv-brand-sub {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.78);
+    margin-top: 2px;
+  }
+  .pv-emblem {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .pass-body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .pass-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .pass-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .stock-badge {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .stock-ok {
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    border: 1px solid rgba(16, 185, 129, 0.24);
+  }
+  .stock-out {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border: 1px solid rgba(244, 63, 94, 0.24);
+  }
+
+  .perks-list {
+    list-style: none;
+    display: grid;
+    gap: 7px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .perks-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .perks-list svg {
+    color: var(--emerald);
+    flex-shrink: 0;
+  }
+
+  .pass-foot {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .price-block {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .price-now {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .price-now small {
+    font-size: 15px;
+    font-weight: 700;
+    margin-right: 1px;
+  }
+  .price-anchor {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: line-through;
+  }
+  .btn-buy {
+    padding: 11px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.16s ease, transform 0.12s ease;
+  }
+  .btn-buy:hover:not(:disabled) { background: var(--accent-hover); }
+  .btn-buy:active:not(:disabled) { transform: scale(0.98); }
+  .btn-buy:disabled {
+    background: var(--bg-elevated);
+    color: var(--text-muted);
+    border-color: var(--border);
+    cursor: not-allowed;
+  }
+
+  /* ==================== BENTO WORKFLOW & GUARANTEES ==================== */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 820px) {
+    .bento-grid { grid-template-columns: 1fr; }
+  }
+  .bento-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: var(--highlight);
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    margin-bottom: 12px;
+  }
+  .bento-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .bento-card p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.68; }
+
+  /* ==================== FAQ ACCORDION ==================== */
+  .faq-list { display: grid; gap: 10px; max-width: 860px; }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .faq-q {
+    width: 100%;
+    padding: 16px 20px;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 14.5px;
+    font-weight: 600;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .faq-a {
+    display: none;
+    padding: 0 20px 16px;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.72;
+  }
+  .faq-item.open .faq-a { display: block; }
+  .faq-item.open .faq-chevron { transform: rotate(180deg); }
+  .faq-chevron { transition: transform 0.18s ease; color: var(--text-muted); flex-shrink: 0; }
+
+  /* ==================== FOOTER ==================== */
+  .footer {
+    margin-top: 48px;
+    padding: 28px 0 44px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .footer a { color: var(--text-secondary); text-decoration: none; }
+  .footer a:hover { color: var(--text); }
+
+  /* ==================== MODAL / EXPRESS CHECKOUT DRAWER ==================== */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(3, 5, 10, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .backdrop.open { display: flex; }
+
+  .modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: var(--shadow-modal), var(--highlight);
+    animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+  .modal-title { font-size: 16.5px; font-weight: 800; }
+  .close-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .close-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
+  .summary-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .sum-name { font-size: 14.5px; font-weight: 700; }
+  .sum-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+  .sum-price { font-size: 20px; font-weight: 800; color: var(--emerald); }
+
+  .field-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin: 14px 0 6px;
+  }
+  .input-box {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  .input-box:focus { border-color: var(--accent); }
+
+  .qty-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+  .stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .step-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .step-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .pay-channels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .pay-opt {
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .pay-opt.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .btn-submit {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 8px 22px -4px rgba(37, 99, 235, 0.45);
+    transition: background-color 0.15s ease;
+  }
+  .btn-submit:hover:not(:disabled) { background: var(--accent-hover); }
+  .btn-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* Step 2: QR Payment View */
+  .amount-guard {
+    padding: 13px 15px;
+    border-radius: 14px;
+    background: var(--amber-soft);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    margin-bottom: 16px;
+  }
+  .ag-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ag-price {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--amber);
+  }
+  .ag-copy {
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    background: transparent;
+    color: var(--amber);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ag-note {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 5px;
+    line-height: 1.55;
+  }
+
+  .qr-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    border-radius: 16px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+  }
+  .qr-pad {
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    width: 224px;
+    height: 224px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .qr-pad img { width: 200px; height: 200px; display: block; }
+  .qr-timer {
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--emerald);
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+  }
+
+  /* Step 3: Issued Key Ticket */
+  .ticket-box {
+    padding: 18px;
+    border-radius: 16px;
+    background: var(--emerald-soft);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .ticket-key {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px dashed rgba(16, 185, 129, 0.5);
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--emerald);
+    word-break: break-all;
+    user-select: all;
+  }
+
+  .err-banner {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: var(--danger-soft);
+    border: 1px solid rgba(244, 63, 94, 0.3);
+    color: var(--danger);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  /* Local Vault List in Order Lookup Modal */
+  .vault-item {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .vault-key { font-size: 13.5px; font-weight: 700; color: var(--emerald); user-select: all; }
+  .vault-meta { font-size: 11.5px; color: var(--text-muted); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 200;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Notice Ribbon -->
+  <div class="ribbon" id="top-ribbon">
+    <strong>● 24H 自动发卡</strong> 支持支付宝扫码秒发 AP 通行卡密 · 付款后一键直达自助认证中心 · 认证未过额度自动退回
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="nav-wrap">
+    <div class="container nav">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="/" class="brand">
+          <span class="brand-mark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </span>
+          <span class="brand-name" id="brand-name">AutoPass</span>
+        </a>
+        <span class="live-pill"><span class="live-dot"></span>核验引擎在线</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#passes">精选通行证</a>
+        <a href="#workflow">开通流程</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" title="切换深浅主题" aria-label="切换深浅主题">
+          <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+        <button type="button" class="btn-ghost" onclick="openLookupModal()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          找回卡密
+        </button>
+        <a href="/verify" class="btn-primary-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          卡密认证中心
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Asymmetric Hero -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          SHEERID 官方验证通道 · 零需提供账号密码
+        </div>
+        <h1>
+          用一杯咖啡的预算，<br>
+          解锁全年 <span class="accent-text">AI 与流媒体教育特权</span>
+        </h1>
+        <p class="hero-lead">
+          告别繁琐的海外学籍材料与校园网单点登录限制。付款后 3 秒自动发放专属 <span class="mono">AP</span> 通行卡密，粘贴官方验证链接即可全自动过审，失败 100% 自动退回额度。
+        </p>
+        <div class="hero-ctas">
+          <a href="#passes" class="btn-hero">
+            选购认证通行证
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="/verify" class="btn-hero-sec">
+            已有卡密？立即去核销 →
+          </a>
+        </div>
+        <div class="trust-strip">
+          <span class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            24 小时全自动秒发卡
+          </span>
+          <span class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            认证未通过自动退还次数
+          </span>
+          <span class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            本人自己账号直通激活
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: Interactive Official Price vs AutoPass Savings Calculator -->
+      <div class="savings-panel">
+        <div class="sp-head">
+          <span class="sp-title">官方订阅费用 vs AutoPass 认证成本</span>
+          <span class="mono" style="font-size:11px;color:var(--emerald);font-weight:700;">实时测算</span>
+        </div>
+        <div class="sp-tabs" id="calc-tabs">
+          <button type="button" class="sp-tab active" data-calc="gemini">Gemini</button>
+          <button type="button" class="sp-tab" data-calc="k12">ChatGPT</button>
+          <button type="button" class="sp-tab" data-calc="spotify">Spotify</button>
+          <button type="button" class="sp-tab" data-calc="boltnew">Bolt.new</button>
+        </div>
+        <div class="sp-compare">
+          <div class="sp-box">
+            <div class="sp-label">常规无优惠订阅成本</div>
+            <div class="sp-old mono" id="calc-old">¥1,720/年</div>
+            <div class="sp-sub" id="calc-old-sub">官方 $19.99 / 月原价</div>
+          </div>
+          <div class="sp-box highlight-box">
+            <div class="sp-label" style="color:var(--emerald);font-weight:700;">AutoPass 一次认证</div>
+            <div class="sp-new mono" id="calc-new">¥25.00</div>
+            <div class="sp-sub" id="calc-new-sub">解锁 Google 学生免费期</div>
+          </div>
+        </div>
+        <div class="sp-saving-bar">
+          <span id="calc-perk" style="color:var(--text-secondary);">通过 SheerID 学生资格核验 · 约 90 秒完成</span>
+          <span class="sp-saving-badge mono" id="calc-save">立省 98%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collectible Passes Grid -->
+    <section class="section" id="passes">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">官方教育认证通行证</h2>
+          <p class="sec-sub">每张通行证均绑定独立专属额度，付款即刻出卡，支持随时自助核销</p>
+        </div>
+        <div class="cag-tabs" id="cag-tabs"></div>
+      </div>
+
+      <div class="pass-grid" id="pass-grid">
+        <!-- Skeleton while loading -->
+        <div class="bento-card" style="height:310px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:13.5px;">正在加载实时库存与通行证列表…</div>
+        <div class="bento-card" style="height:310px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:13.5px;">正在同步价格信息…</div>
+      </div>
+    </section>
+
+    <!-- 3-Step Workflow Bento -->
+    <section class="section" id="workflow">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">三步完成官方特权激活</h2>
+          <p class="sec-sub">全流程自动化闭环，无需加群排队或等待人工客服发货</p>
+        </div>
+      </div>
+      <div class="bento-grid">
+        <div class="bento-card">
+          <div class="step-num mono">01</div>
+          <h3>选购通行证并扫码支付</h3>
+          <p>点击对应认证卡片，填写您的邮箱或手机号作为查单凭证，使用支付宝按页面提示的精确金额扫码，3 秒内自动出卡。</p>
+        </div>
+        <div class="bento-card">
+          <div class="step-num mono">02</div>
+          <h3>复制目标平台 SheerID 链接</h3>
+          <p>在您自己的 Gemini、ChatGPT、Spotify 或 Bolt.new 页面点击“学生/教师优惠”，将跳转后的浏览器地址栏完整链接复制下来。</p>
+        </div>
+        <div class="bento-card">
+          <div class="step-num mono">03</div>
+          <h3>认证中心一键自动过审</h3>
+          <p>点击出卡弹窗上的「立即前往认证中心」，系统已自动填好您的卡密与服务类型，粘贴链接等待 1–2 分钟即可完成官方核验。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pre-purchase FAQ -->
+    <section class="section" id="faq">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">购买前常见疑问</h2>
+          <p class="sec-sub">透明规则与售后兜底机制，让您买得放心</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>认证过程需要把我的 Google / Spotify / ChatGPT 账号密码发给你们吗？</span>
+            <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">完全不需要！您只需在自己的浏览器登录目标平台，点击教育优惠进入 SheerID 验证页，把地址栏包含 <span class="mono">verificationId=</span>（或 Bolt.new 的 <span class="mono">externalUserId=</span>）的公开验证链接粘贴到本站认证中心即可，账号安全 100% 掌握在您自己手中。</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>如果 SheerID 审核没通过或者链接填错了，我的卡密会作废吗？</span>
+            <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">不会作废！我们的核验引擎内置失败自动回滚保护：凡是链接无效、网络超时或提交失败的情况，系统会自动将卡密额度原路退回，您重新获取新鲜链接后仍可使用同一张卡密再次提交。</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>为什么扫码支付时偶尔会提示支付 25.01 元而不是整 25 元？</span>
+            <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">为了在多人同时购买同一商品时毫秒级精准识别您的付款，收银台会自动附加 <span class="mono">0.01 ~ 0.05</span> 元的专属识别尾数。请务必严格按照收银台显示的精确数字付款，即可在 3 秒内自动弹出卡密。</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>付完款不小心关掉了网页，去哪里找回刚才买的卡密？</span>
+            <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">点击页面顶部导航栏的「找回卡密」按钮：① 本机已购卡密会自动保存在本地保险箱；② 输入您下单时填写的邮箱或手机号，即可直接调取最近订单的完整卡密。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div id="footer-copy">© 2026 AutoPass 自助认证商城 · 24H 全自动发货</div>
+      <div style="display:flex;gap:18px;align-items:center;">
+        <a href="javascript:void(0)" onclick="openLookupModal()">订单找回</a>
+        <a href="/verify">自助认证中心</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== EXPRESS CHECKOUT MODAL ==================== -->
+  <div class="backdrop" id="checkout-backdrop" onclick="onBackdropClick(event, 'checkout-backdrop')">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <span class="modal-title" id="co-modal-title">获取认证通行证</span>
+        <button type="button" class="close-btn" onclick="closeCheckout()" aria-label="关闭">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- STEP 1: Order Form -->
+      <div id="co-step-form">
+        <div class="summary-strip">
+          <div>
+            <div class="sum-name" id="co-prod-name">—</div>
+            <div class="sum-sub" id="co-prod-sub">SheerID 官方通道 · 失败自动退回额度</div>
+          </div>
+          <div class="sum-price mono" id="co-total-display">¥0.00</div>
+        </div>
+
+        <div class="field-label">
+          <span>购买数量</span>
+          <span class="mono" id="co-stock-hint" style="font-size:11.5px;color:var(--emerald);">现货充足</span>
+        </div>
+        <div class="qty-row">
+          <span style="font-size:13.5px;color:var(--text-secondary);">每张含 1 次完整认证额度</span>
+          <div class="stepper">
+            <button type="button" class="step-btn" id="qty-minus" onclick="changeQty(-1)">−</button>
+            <span class="mono" id="co-qty" style="min-width:24px;text-align:center;font-weight:800;">1</span>
+            <button type="button" class="step-btn" id="qty-plus" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+
+        <label class="field-label" for="co-contact">
+          <span id="co-contact-label">接收/查单凭证（邮箱或手机号）</span>
+          <span style="font-size:11px;color:var(--text-muted);">用于随时找回卡密</span>
+        </label>
+        <input id="co-contact" class="input-box" type="text" placeholder="例如 your@email.com 或手机号" autocomplete="email">
+
+        <div class="field-label"><span>选择支付方式</span></div>
+        <div class="pay-channels" id="co-pay-list"></div>
+
+        <div class="err-banner" id="co-form-err"></div>
+
+        <button type="button" class="btn-submit" id="co-submit-btn" onclick="submitOrder()">
+          <span id="co-submit-text">立即支付</span>
+        </button>
+      </div>
+
+      <!-- STEP 2: QR Code Scanning & Auto Polling -->
+      <div id="co-step-qr" style="display:none;">
+        <div class="amount-guard">
+          <div class="ag-top">
+            <div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--text-secondary);">请严格按以下精确金额扫码付款</div>
+              <div class="ag-price mono" id="qr-real-price">¥0.00</div>
+            </div>
+            <button type="button" class="ag-copy" onclick="copyExactAmount()">复制金额</button>
+          </div>
+          <div class="ag-note" id="qr-price-note">付款完成后无需刷新页面，系统将在 3 秒内自动弹出您的专属卡密。</div>
+        </div>
+
+        <div class="qr-stage">
+          <div class="qr-pad">
+            <img id="qr-img" alt="收款二维码" src="">
+          </div>
+          <div class="qr-timer">
+            <span class="pulse-dot"></span>
+            <span id="qr-channel-tip">请打开手机支付宝扫一扫</span>
+            <span>· 剩余</span>
+            <span class="mono" id="qr-countdown" style="font-weight:700;color:var(--text);">05:00</span>
+          </div>
+          <div class="mono" id="qr-order-id" style="font-size:11px;color:var(--text-muted);margin-top:6px;"></div>
+        </div>
+
+        <a id="qr-mobile-jump" href="#" style="display:none;text-decoration:none;" class="btn-submit">打开支付宝 App 一键付款</a>
+
+        <button type="button" class="btn-ghost" id="qr-manual-btn" onclick="manualCheckPay()" style="width:100%;justify-content:center;margin-top:12px;padding:12px;">
+          我已完成付款，立即提取卡密
+        </button>
+        <button type="button" style="width:100%;margin-top:10px;background:none;border:none;color:var(--text-muted);font-size:12px;cursor:pointer;" onclick="cancelPendingOrder()">
+          ← 重新选择商品或修改信息
+        </button>
+      </div>
+
+      <!-- STEP 3: Card Key Delivered -->
+      <div id="co-step-done" style="display:none;">
+        <div class="ticket-box">
+          <div style="font-size:13px;font-weight:700;color:var(--emerald);">🎉 支付确认成功 · 您的专属通行卡密已出库</div>
+          <div class="ticket-key mono" id="done-card-key">AP0000000000000000</div>
+          <div style="font-size:11.5px;color:var(--text-secondary);margin-top:8px;">已自动存入本机「找回卡密」保险箱，请放心使用</div>
+        </div>
+
+        <button type="button" class="btn-submit" id="done-go-verify" onclick="jumpToVerify()">
+          ⚡ 复制卡密并立即前往认证中心 →
+        </button>
+        <button type="button" class="btn-ghost" onclick="copyIssuedKey()" style="width:100%;justify-content:center;margin-top:10px;padding:11px;">
+          仅复制卡密
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ORDER LOOKUP & LOCAL VAULT MODAL ==================== -->
+  <div class="backdrop" id="lookup-backdrop" onclick="onBackdropClick(event, 'lookup-backdrop')">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <span class="modal-title">找回已购卡密</span>
+        <button type="button" class="close-btn" onclick="closeLookupModal()" aria-label="关闭">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <label class="field-label" for="lookup-contact" style="margin-top:0;">
+        <span>输入下单时填写的邮箱或手机号（查询近 2 小时订单）</span>
+      </label>
+      <div style="display:flex;gap:8px;">
+        <input id="lookup-contact" class="input-box" type="text" placeholder="输入下单联系方式">
+        <button type="button" class="btn-primary-sm" id="lookup-btn" onclick="queryRemoteOrder()" style="white-space:nowrap;padding:0 18px;">查询</button>
+      </div>
+      <div class="err-banner" id="lookup-err"></div>
+      <div id="lookup-remote-res" style="margin-top:12px;"></div>
+
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+        <div class="field-label" style="margin-top:0;">
+          <span>本机购卡记录保险箱</span>
+          <span style="font-size:11px;color:var(--text-muted);">自动保存在当前浏览器</span>
+        </div>
+        <div id="local-vault-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  "use strict";
+
+  /* ==================== BRAND METADATA FOR HIGH-CONVERSION DISPLAY ==================== */
+  var BRAND_PRESETS = {
+    gemini: {
+      theme: "theme-gemini",
+      chip: "STUDENT PASS",
+      retailLabel: "官方价值 $19.99/月",
+      anchorPrice: "¥145/月",
+      brandTitle: "Gemini One Pro",
+      brandSub: "Google AI Pro 2TB + Gemini Advanced 教育优惠",
+      oldCost: "¥1,720/年",
+      oldSub: "官方 $19.99 / 月常规价",
+      newSub: "解锁 Google 学生专属优惠期",
+      saveBadge: "立省 98%",
+      perkSummary: "直通 Google One AI Premium 学生核验 · 约 90 秒完成",
+      perks: [
+        "解锁 Gemini Advanced 旗舰模型与 2TB 云空间教育权益",
+        "SheerID 官方通道直连，无需提供美国 .edu 校园网密码",
+        "全自动生成动态核验凭证，认证未过自动退回卡密次数"
+      ],
+      svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 7.52 16.48 12 22 12C16.48 12 12 16.48 12 22C12 16.48 7.52 12 2 12C7.52 12 12 7.52 12 2Z" fill="#fff"/></svg>'
+    },
+    k12: {
+      theme: "theme-k12",
+      chip: "FACULTY PASS",
+      retailLabel: "官方教师认证通道",
+      anchorPrice: "¥140/月",
+      brandTitle: "ChatGPT K12",
+      brandSub: "OpenAI 教师教育优惠资格认证 · PDF+PNG 双证",
+      oldCost: "¥1,680/年",
+      oldSub: "常规海外教育资质代办均价 ¥120+",
+      newSub: "全自动双证核验一次到位",
+      saveBadge: "超高性价比",
+      perkSummary: "自动提交 PDF 在职证明与高清教务凭证 · 极速过审",
+      perks: [
+        "适用于 OpenAI / ChatGPT K12 教师专属教育优惠资格验证",
+        "双模态自动提交 PDF 证明文档与高清渲染凭证，过审率稳健",
+        "本人账号自主拿链接核销，零隐私泄露风险，失败自动退额度"
+      ],
+      svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>'
+    },
+    spotify: {
+      theme: "theme-spotify",
+      chip: "MUSIC 50% OFF",
+      retailLabel: "官方订阅立享五折",
+      anchorPrice: "¥88/月",
+      brandTitle: "Spotify Student",
+      brandSub: "Spotify Premium 无损流媒体全年学生半价特权",
+      oldCost: "¥680/年",
+      oldSub: "Individual 全价订阅年费",
+      newSub: "认证后享整年 Student 半价",
+      saveBadge: "全年五折",
+      perkSummary: "解锁 Spotify Premium 学生半价席位 · 一次核验管一年",
+      perks: [
+        "通过认证即可按官方半价订阅无广告 Spotify Premium 会员",
+        "支持绑定本人常用 Spotify 账号，告别黑卡封号与家庭车翻车",
+        "付款秒出 AP 卡密，粘贴验证链接 1–2 分钟全自动提交完成"
+      ],
+      svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 10c5-1.6 11-1.3 16 1.2"/><path d="M5.5 14c4-1.2 9-.9 13 1"/><path d="M7 17.8c3.2-.9 6.8-.7 10 .8"/></svg>'
+    },
+    boltnew: {
+      theme: "theme-boltnew",
+      chip: "DEV TEACHER",
+      retailLabel: "自动提取专属优惠码",
+      anchorPrice: "¥145/月",
+      brandTitle: "Bolt.new Teacher",
+      brandSub: "AI 全栈开发神器教育认证 · 自动轮询提取兑换码",
+      oldCost: "¥1,440/年",
+      oldSub: "Pro 开发者订阅常规费用",
+      newSub: "过审并自动提取专属兑换码",
+      saveBadge: "开发者必入",
+      perkSummary: "兼容 externalUserId 链接 · 过审后网页直接展示优惠码",
+      perks: [
+        "解锁 Bolt.new 教育专属优惠，大幅降低全栈 AI 编程 Token 成本",
+        "后台自动完成验证申请、文档上传并轮询提取官方优惠认证码",
+        "网页端直接一键复制兑换码，失败 100% 自动退回卡密额度"
+      ],
+      svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>'
+    }
+  };
+
+  /* ==================== STATE ==================== */
+  var state = {
+    products: [],
+    categories: [],
+    activeCag: "ALL",
+    pays: [],
+    selectedPay: "",
+    currentProd: null,
+    currentDetail: null,
+    qty: 1,
+    pendingOrder: null,
+    pollTimer: null,
+    countdownTimer: null,
+    issuedKey: "",
+    issuedService: ""
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  function detectServiceCode(name) {
+    var s = (name || "").toLowerCase();
+    if (s.indexOf("bolt") !== -1) return "boltnew";
+    if (s.indexOf("spotify") !== -1) return "spotify";
+    if (s.indexOf("k12") !== -1 || s.indexOf("chatgpt") !== -1) return "k12";
+    if (s.indexOf("gemini") !== -1) return "gemini";
+    return "";
+  }
+
+  function showToast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(showToast._tid);
+    showToast._tid = setTimeout(function() { t.classList.remove("show"); }, 2600);
+  }
+
+  function copyText(txt, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function() {
+        showToast(okMsg || "已复制到剪贴板");
+      }, function() { fallbackCopy(txt, okMsg); });
+    } else {
+      fallbackCopy(txt, okMsg);
+    }
+  }
+
+  function fallbackCopy(txt, okMsg) {
+    var ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); showToast(okMsg || "已复制到剪贴板"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  /* ==================== THEME TOGGLE ==================== */
+  (function initTheme() {
+    var saved = "";
+    try { saved = localStorage.getItem("ap_theme") || ""; } catch (e) {}
+    var initial = saved === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", initial);
+    $("theme-toggle").onclick = function() {
+      var cur = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", cur);
+      try { localStorage.setItem("ap_theme", cur); } catch (e) {}
+    };
+  })();
+
+  /* ==================== SAVINGS CALCULATOR INTERACTION ==================== */
+  (function initCalculator() {
+    var tabs = document.querySelectorAll("#calc-tabs .sp-tab");
+    tabs.forEach(function(btn) {
+      btn.onclick = function() {
+        tabs.forEach(function(b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        updateCalculator(btn.getAttribute("data-calc"));
+      };
+    });
+  })();
+
+  function updateCalculator(svc) {
+    var preset = BRAND_PRESETS[svc] || BRAND_PRESETS.gemini;
+    var livePrice = null;
+    state.products.forEach(function(p) {
+      if (detectServiceCode(p.name) === svc) livePrice = p.price;
+    });
+    $("calc-old").textContent = preset.oldCost;
+    $("calc-old-sub").textContent = preset.oldSub;
+    $("calc-new").textContent = "¥" + Number(livePrice !== null ? livePrice : 25).toFixed(2);
+    $("calc-new-sub").textContent = preset.newSub;
+    $("calc-perk").textContent = preset.perkSummary;
+    $("calc-save").textContent = preset.saveBadge;
+  }
+
+  /* ==================== LOAD STOREFRONT DATA ==================== */
+  function loadSystemAndProducts() {
+    Promise.all([
+      fetch("/api/v2/get_system").then(function(r) { return r.ok ? r.json() : {}; }).catch(function() { return {}; }),
+      fetch("/api/v2/theme_list").then(function(r) { return r.ok ? r.json() : {}; }).catch(function() { return {}; })
+    ]).then(function(results) {
+      var sys = results[0] || {};
+      var themeData = results[1] || {};
+
+      if (sys.web_name && sys.web_name.info) {
+        $("brand-name").textContent = sys.web_name.info.replace(/\s*认证商城$/, "") || sys.web_name.info;
+        document.title = sys.web_name.info + " · 24H 全自动自助发卡与核验";
+      }
+      if (sys.top_notice && sys.top_notice.info) {
+        var rb = $("top-ribbon");
+        rb.textContent = "";
+        var st = document.createElement("strong");
+        st.textContent = "● 官方公告";
+        rb.appendChild(st);
+        rb.appendChild(document.createTextNode(" " + sys.top_notice.info));
+      }
+      if (sys.web_footer && sys.web_footer.info) {
+        var tmp = document.createElement("div");
+        tmp.innerHTML = sys.web_footer.info;
+        var cleanFooter = (tmp.textContent || "").trim();
+        if (cleanFooter) $("footer-copy").textContent = cleanFooter;
+      }
+
+      state.pays = (sys.pays || []).filter(function(p) { return p.isactive; });
+      if (state.pays.length > 0) {
+        state.selectedPay = state.pays[0].name;
+      }
+
+      state.products = themeData.shops2 || [];
+      var cags = [];
+      state.products.forEach(function(p) {
+        if (p.cag_name && cags.indexOf(p.cag_name) === -1) cags.push(p.cag_name);
+      });
+      state.categories = cags;
+
+      renderCategories();
+      renderProducts();
+      updateCalculator("gemini");
+      restorePendingOrderIfAny();
+      checkHashDeepLink();
+    });
+  }
+
+  function renderCategories() {
+    var wrap = $("cag-tabs");
+    wrap.textContent = "";
+    if (state.categories.length <= 1) return;
+
+    var allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = "cag-btn" + (state.activeCag === "ALL" ? " active" : "");
+    allBtn.textContent = "全部通行证";
+    allBtn.onclick = function() { state.activeCag = "ALL"; renderCategories(); renderProducts(); };
+    wrap.appendChild(allBtn);
+
+    state.categories.forEach(function(c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "cag-btn" + (state.activeCag === c ? " active" : "");
+      b.textContent = c;
+      b.onclick = function() { state.activeCag = c; renderCategories(); renderProducts(); };
+      wrap.appendChild(b);
+    });
+  }
+
+  function renderProducts() {
+    var grid = $("pass-grid");
+    grid.textContent = "";
+
+    var list = state.products.filter(function(p) {
+      return state.activeCag === "ALL" || p.cag_name === state.activeCag;
+    });
+
+    if (!list.length) {
+      var empty = document.createElement("div");
+      empty.className = "bento-card";
+      empty.textContent = "当前分类暂无上架商品";
+      grid.appendChild(empty);
+      return;
+    }
+
+    list.forEach(function(prod) {
+      var svc = detectServiceCode(prod.name);
+      var preset = BRAND_PRESETS[svc];
+      var isOut = prod.stock === "缺货" || prod.stock === 0 || prod.stock === "0";
+
+      var card = document.createElement("article");
+      card.className = "pass-card";
+
+      /* 1. Visual Pass Header */
+      var vis = document.createElement("div");
+      vis.className = "pass-visual " + (preset ? preset.theme : "theme-custom");
+
+      var pvTop = document.createElement("div");
+      pvTop.className = "pv-top";
+      var chip = document.createElement("span");
+      chip.className = "pv-chip mono";
+      chip.textContent = preset ? preset.chip : (prod.auto ? "AUTO PASS" : "MANUAL");
+      var retail = document.createElement("span");
+      retail.className = "pv-retail";
+      retail.textContent = preset ? preset.retailLabel : "24H 自动发货";
+      pvTop.appendChild(chip);
+      pvTop.appendChild(retail);
+
+      var pvBot = document.createElement("div");
+      pvBot.className = "pv-bottom";
+      var titleBox = document.createElement("div");
+      var bTitle = document.createElement("div");
+      bTitle.className = "pv-brand-title";
+      bTitle.textContent = preset ? preset.brandTitle : prod.name;
+      var bSub = document.createElement("div");
+      bSub.className = "pv-brand-sub";
+      bSub.textContent = preset ? preset.brandSub : (prod.cag_name || "官方通道认证");
+      titleBox.appendChild(bTitle);
+      titleBox.appendChild(bSub);
+
+      var emblem = document.createElement("div");
+      emblem.className = "pv-emblem";
+      if (preset) {
+        emblem.innerHTML = preset.svg;
+      } else {
+        emblem.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>';
+      }
+      pvBot.appendChild(titleBox);
+      pvBot.appendChild(emblem);
+
+      vis.appendChild(pvTop);
+      vis.appendChild(pvBot);
+
+      /* 2. Pass Body */
+      var body = document.createElement("div");
+      body.className = "pass-body";
+
+      var metaRow = document.createElement("div");
+      metaRow.className = "pass-meta-row";
+      var pName = document.createElement("h3");
+      pName.className = "pass-name";
+      pName.textContent = prod.name;
+      var sBadge = document.createElement("span");
+      sBadge.className = "stock-badge " + (isOut ? "stock-out" : "stock-ok");
+      sBadge.textContent = isOut ? "暂时缺货" : (prod.stock === "少量" ? "● 现货在库 · 秒发" : ("● 库存" + prod.stock + " · 秒发"));
+      metaRow.appendChild(pName);
+      metaRow.appendChild(sBadge);
+
+      var ul = document.createElement("ul");
+      ul.className = "perks-list";
+      var perks = preset ? preset.perks : [
+        "付款后系统 24 小时全自动秒发卡密，无需人工等待",
+        "内置 SheerID 官方通道核验流程，1–2 分钟快速出结果",
+        "认证失败系统自动退回卡密次数，售后无忧"
+      ];
+      perks.forEach(function(line) {
+        var li = document.createElement("li");
+        li.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+        var sp = document.createElement("span");
+        sp.textContent = line;
+        li.appendChild(sp);
+        ul.appendChild(li);
+      });
+
+      var foot = document.createElement("div");
+      foot.className = "pass-foot";
+
+      var priceWrap = document.createElement("div");
+      priceWrap.className = "price-block";
+      var pNow = document.createElement("span");
+      pNow.className = "price-now mono";
+      var sym = document.createElement("small");
+      sym.textContent = "¥";
+      pNow.appendChild(sym);
+      pNow.appendChild(document.createTextNode(Number(prod.price).toFixed(2)));
+      priceWrap.appendChild(pNow);
+      if (preset && preset.anchorPrice) {
+        var anc = document.createElement("span");
+        anc.className = "price-anchor mono";
+        anc.textContent = preset.anchorPrice;
+        priceWrap.appendChild(anc);
+      }
+
+      var buyBtn = document.createElement("button");
+      buyBtn.type = "button";
+      buyBtn.className = "btn-buy";
+      buyBtn.disabled = isOut;
+      buyBtn.textContent = isOut ? "补货中" : "立即获取 →";
+      buyBtn.onclick = function() { openCheckout(prod); };
+
+      foot.appendChild(priceWrap);
+      foot.appendChild(buyBtn);
+
+      body.appendChild(metaRow);
+      body.appendChild(ul);
+      body.appendChild(foot);
+
+      card.appendChild(vis);
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+  }
+
+  /* ==================== CHECKOUT FLOW ==================== */
+  function makeExact27OrderId() {
+    var base = "Order_" + String(Date.now());
+    var chars = "abcdefghijkmnpqrstuvwxyz23456789";
+    while (base.length < 27) {
+      base += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return base.slice(0, 27);
+  }
+
+  function calcUnitPrice(detail, qty) {
+    if (!detail) return 0;
+    if (detail.pifa && detail.pifa.slice && detail.pifa.prices) {
+      var slices = detail.pifa.slice.map(Number);
+      var prices = detail.pifa.prices.map(Number);
+      if (slices.length === 1) {
+        return qty > slices[0] ? prices[1] : prices[0];
+      } else if (slices.length === 2) {
+        if (qty <= slices[0]) return prices[0];
+        if (qty > slices[1]) return prices[2];
+        return prices[1];
+      } else if (slices.length === 3) {
+        if (qty <= slices[0]) return prices[0];
+        if (qty <= slices[1]) return prices[1];
+        if (qty <= slices[2]) return prices[2];
+        return prices[3];
+      }
+    }
+    return Number(detail.price || 0);
+  }
+
+  window.openCheckout = function(prod) {
+    stopOrderTimers();
+    state.currentProd = prod;
+    state.currentDetail = prod;
+    state.qty = 1;
+
+    $("co-modal-title").textContent = "获取认证通行证";
+    $("co-step-form").style.display = "block";
+    $("co-step-qr").style.display = "none";
+    $("co-step-done").style.display = "none";
+    $("co-form-err").style.display = "none";
+
+    $("co-prod-name").textContent = prod.name;
+    $("co-contact-label").textContent = prod.tag ? ("查单凭证（" + prod.tag + "）") : "查单凭证（邮箱或手机号）";
+
+    try {
+      var savedContact = localStorage.getItem("ap_buyer_contact") || "";
+      if (savedContact && !$("co-contact").value) $("co-contact").value = savedContact;
+    } catch (e) {}
+
+    renderPayChannels();
+    refreshPriceUI();
+    $("checkout-backdrop").classList.add("open");
+
+    /* Fetch exact detail (exact numeric stock + wholesale rules) */
+    fetch("/api/v2/detail/" + prod.prod_id)
+      .then(function(r) { return r.ok ? r.json() : null; })
+      .then(function(d) {
+        if (!d) return;
+        state.currentDetail = d;
+        var st = d.stock;
+        $("co-stock-hint").textContent = st === "∞" ? "库存充足" : ("剩余库存 " + st + " 张");
+        refreshPriceUI();
+      }).catch(function() {});
+  };
+
+  function renderPayChannels() {
+    var box = $("co-pay-list");
+    box.textContent = "";
+    if (!state.pays.length) {
+      var msg = document.createElement("div");
+      msg.style.fontSize = "13px";
+      msg.style.color = "var(--danger)";
+      msg.textContent = "暂未启用收款通道，请在管理后台开启";
+      box.appendChild(msg);
+      return;
+    }
+    if (!state.selectedPay) state.selectedPay = state.pays[0].name;
+
+    state.pays.forEach(function(p) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pay-opt" + (state.selectedPay === p.name ? " selected" : "");
+      var isAlipay = p.name.indexOf("支付宝") !== -1 || (p.icon && p.icon.indexOf("支付宝") !== -1);
+      var badgeColor = isAlipay ? "#1677ff" : "#10b981";
+      var dot = document.createElement("span");
+      dot.style.cssText = "width:10px;height:10px;border-radius:50%;flex-shrink:0;background:" + badgeColor;
+      var label = document.createElement("span");
+      label.textContent = isAlipay ? "支付宝扫码秒发" : (p.name.indexOf("微信") !== -1 ? "微信扫码秒发" : p.name);
+      btn.appendChild(dot);
+      btn.appendChild(label);
+      btn.onclick = function() {
+        state.selectedPay = p.name;
+        renderPayChannels();
+      };
+      box.appendChild(btn);
+    });
+  }
+
+  window.changeQty = function(delta) {
+    var maxStock = 50;
+    if (state.currentDetail && typeof state.currentDetail.stock === "number") {
+      maxStock = Math.max(1, state.currentDetail.stock);
+    }
+    var next = state.qty + delta;
+    if (next < 1 || next > maxStock) return;
+    state.qty = next;
+    refreshPriceUI();
+  };
+
+  function refreshPriceUI() {
+    $("co-qty").textContent = String(state.qty);
+    $("qty-minus").disabled = state.qty <= 1;
+    var maxStock = (state.currentDetail && typeof state.currentDetail.stock === "number") ? state.currentDetail.stock : 50;
+    $("qty-plus").disabled = state.qty >= maxStock;
+
+    var unit = calcUnitPrice(state.currentDetail || state.currentProd, state.qty);
+    var total = (unit * state.qty).toFixed(2);
+    $("co-total-display").textContent = "¥" + total;
+    $("co-submit-text").textContent = "立即支付 ¥" + total;
+  }
+
+  function showFormError(msg) {
+    var el = $("co-form-err");
+    el.textContent = msg;
+    el.style.display = "block";
+  }
+
+  window.submitOrder = function() {
+    $("co-form-err").style.display = "none";
+    if (!state.currentProd) return;
+
+    var contact = ($("co-contact").value || "").trim();
+    if (contact.length < 4 || contact.length > 48) {
+      showFormError("请填写有效的邮箱、手机号或账号（4–48 个字符），以便随时查询卡密");
+      $("co-contact").focus();
+      return;
+    }
+    if (!state.selectedPay) {
+      showFormError("请选择一种支付方式");
+      return;
+    }
+
+    try { localStorage.setItem("ap_buyer_contact", contact); } catch (e) {}
+
+    var btn = $("co-submit-btn");
+    btn.disabled = true;
+    $("co-submit-text").textContent = "正在创建安全收款单…";
+
+    var orderId = makeExact27OrderId();
+    var payload = {
+      out_order_id: orderId,
+      name: state.currentProd.name,
+      payment: state.selectedPay,
+      contact: contact,
+      contact_txt: "",
+      num: state.qty
+    };
+
+    fetch("/api/v2/get_pay_url", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+    .then(function(r) {
+      if (!r.ok) {
+        return r.text().then(function(t) { throw new Error(t || "创建订单失败，请稍后再试"); });
+      }
+      return r.json();
+    })
+    .then(function(res) {
+      var qrRaw = (res && (res.qr_code || res.url_qrcode || res.url)) || "";
+      /* Guard against VMQ offline message returned in qr_code field */
+      if (!/^https?:\/\/|^weixin:\/\/|^wxp:\/\/|^alipays:\/\//i.test(qrRaw)) {
+        throw new Error(qrRaw || "当前收款通道繁忙，请稍后重试");
+      }
+
+      var unit = calcUnitPrice(state.currentDetail || state.currentProd, state.qty);
+      var nominalTotal = (unit * state.qty).toFixed(2);
+      var exactPay = res.reallyPrice !== undefined && res.reallyPrice !== null
+        ? Number(res.reallyPrice).toFixed(2)
+        : nominalTotal;
+
+      /* Direct redirect gateway support (if ever switched to H5 redirect channel) */
+      if (res.redirect === 1 && !res.reallyPrice) {
+        window.location.href = qrRaw;
+        return;
+      }
+
+      var pending = {
+        out_order_id: orderId,
+        name: state.currentProd.name,
+        service: detectServiceCode(state.currentProd.name),
+        payment: state.selectedPay,
+        contact: contact,
+        qr_url: qrRaw,
+        exact_price: exactPay,
+        nominal_price: nominalTotal,
+        expires_at: Date.now() + 5 * 60 * 1000
+      };
+      savePendingOrder(pending);
+      enterQrStage(pending);
+    })
+    .catch(function(err) {
+      showFormError(err.message || "调用支付接口异常，请稍后重试");
+    })
+    .finally(function() {
+      btn.disabled = false;
+      refreshPriceUI();
+    });
+  };
+
+  function enterQrStage(pending) {
+    state.pendingOrder = pending;
+    $("co-modal-title").textContent = "扫码完成支付";
+    $("co-step-form").style.display = "none";
+    $("co-step-done").style.display = "none";
+    $("co-step-qr").style.display = "block";
+    $("checkout-backdrop").classList.add("open");
+
+    $("qr-real-price").textContent = "¥" + pending.exact_price;
+    if (pending.exact_price !== pending.nominal_price) {
+      $("qr-price-note").textContent = "含专属订单识别尾数，请务必支付精确金额 ¥" + pending.exact_price + "（切勿输成整数），付完 3 秒自动出卡！";
+    } else {
+      $("qr-price-note").textContent = "扫码支付 ¥" + pending.exact_price + " 后无需关闭窗口，系统将在 3 秒内自动发放卡密。";
+    }
+    $("qr-order-id").textContent = "订单号：" + pending.out_order_id;
+
+    var isAlipay = pending.payment.indexOf("支付宝") !== -1;
+    $("qr-channel-tip").textContent = isAlipay ? "请使用手机支付宝扫一扫" : "请使用对应 App 扫一扫";
+
+    /* Mobile Alipay One-Tap Deep Link */
+    var jumpBtn = $("qr-mobile-jump");
+    if (isAlipay && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      jumpBtn.href = "alipays://platformapi/startapp?saId=10000007&qrcode=" + encodeURIComponent(pending.qr_url);
+      jumpBtn.style.display = "flex";
+    } else {
+      jumpBtn.style.display = "none";
+    }
+
+    /* Render Offline Local QR Code */
+    if (window.AutoPassQR && window.AutoPassQR.toDataURL) {
+      window.AutoPassQR.toDataURL(pending.qr_url, { width: 240, margin: 1, errorCorrectionLevel: "M" })
+        .then(function(dataUrl) { $("qr-img").src = dataUrl; })
+        .catch(function() {});
+    }
+
+    startPollingAndCountdown();
+  }
+
+  function startPollingAndCountdown() {
+    stopOrderTimers();
+    updateCountdownTick();
+    state.countdownTimer = setInterval(updateCountdownTick, 1000);
+    state.pollTimer = setInterval(function() {
+      checkPaymentStatus(false);
+    }, 3500);
+  }
+
+  function updateCountdownTick() {
+    if (!state.pendingOrder) return;
+    var leftSec = Math.max(0, Math.floor((state.pendingOrder.expires_at - Date.now()) / 1000));
+    var mm = String(Math.floor(leftSec / 60)).padStart(2, "0");
+    var ss = String(leftSec % 60).padStart(2, "0");
+    $("qr-countdown").textContent = mm + ":" + ss;
+    if (leftSec <= 0) {
+      stopOrderTimers();
+      clearPendingOrder();
+      showToast("二维码已超时，请重新发起支付");
+      closeCheckout();
+    }
+  }
+
+  var _lastManualClick = 0;
+  window.manualCheckPay = function() {
+    var now = Date.now();
+    if (now - _lastManualClick < 3000) {
+      showToast("正在核实到账状态，请稍候…");
+      return;
+    }
+    _lastManualClick = now;
+    checkPaymentStatus(true);
+  };
+
+  function checkPaymentStatus(isManual) {
+    if (!state.pendingOrder) return;
+    var endpoint = isManual ? "/api/v2/check_pay" : "/api/v2/check_pay_auto";
+    fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        out_order_id: state.pendingOrder.out_order_id,
+        payment: state.pendingOrder.payment
+      })
+    })
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(d) {
+      if (d && d.msg === "success") {
+        stopOrderTimers();
+        fetchIssuedCardWithRetry(state.pendingOrder, 4);
+      } else if (isManual) {
+        showToast("暂未收到款项入账通知，如已支付请稍等 3–5 秒");
+      }
+    })
+    .catch(function() {});
+  }
+
+  function fetchIssuedCardWithRetry(orderInfo, retriesLeft) {
+    fetch("/api/v2/get_card", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ out_order_id: orderInfo.out_order_id })
+    })
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(d) {
+      if (d && d.card) {
+        clearPendingOrder();
+        onCardDelivered(d.card, orderInfo);
+      } else if (retriesLeft > 0) {
+        setTimeout(function() { fetchIssuedCardWithRetry(orderInfo, retriesLeft - 1); }, 800);
+      }
+    })
+    .catch(function() {
+      if (retriesLeft > 0) {
+        setTimeout(function() { fetchIssuedCardWithRetry(orderInfo, retriesLeft - 1); }, 800);
+      }
+    });
+  }
+
+  function onCardDelivered(cardStr, orderInfo) {
+    var cleanKey = String(cardStr).trim();
+    state.issuedKey = cleanKey;
+    state.issuedService = orderInfo.service || detectServiceCode(orderInfo.name);
+
+    saveToLocalVault({
+      key: cleanKey,
+      name: orderInfo.name,
+      service: state.issuedService,
+      order_id: orderInfo.out_order_id,
+      time: new Date().toLocaleString("zh-CN", { hour12: false })
+    });
+
+    $("co-modal-title").textContent = "出卡成功";
+    $("co-step-form").style.display = "none";
+    $("co-step-qr").style.display = "none";
+    $("co-step-done").style.display = "block";
+    $("done-card-key").textContent = cleanKey;
+
+    loadSystemAndProducts(); /* Refresh stock numbers in background */
+  }
+
+  window.copyExactAmount = function() {
+    if (state.pendingOrder) {
+      copyText(state.pendingOrder.exact_price, "精确金额 ¥" + state.pendingOrder.exact_price + " 已复制");
+    }
+  };
+
+  window.copyIssuedKey = function() {
+    if (state.issuedKey) copyText(state.issuedKey, "卡密已复制到剪贴板");
+  };
+
+  window.jumpToVerify = function() {
+    var firstKey = (state.issuedKey || "").split(",")[0].trim();
+    var url = "/verify?key=" + encodeURIComponent(firstKey) +
+      (state.issuedService ? "&service=" + encodeURIComponent(state.issuedService) : "");
+    if (navigator.clipboard && navigator.clipboard.writeText && firstKey) {
+      navigator.clipboard.writeText(firstKey).finally(function() { window.location.href = url; });
+    } else {
+      window.location.href = url;
+    }
+  };
+
+  window.cancelPendingOrder = function() {
+    stopOrderTimers();
+    clearPendingOrder();
+    if (state.currentProd) {
+      openCheckout(state.currentProd);
+    } else {
+      closeCheckout();
+    }
+  };
+
+  window.closeCheckout = function() {
+    stopOrderTimers();
+    $("checkout-backdrop").classList.remove("open");
+  };
+
+  function stopOrderTimers() {
+    if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
+    if (state.countdownTimer) { clearInterval(state.countdownTimer); state.countdownTimer = null; }
+  }
+
+  function savePendingOrder(obj) {
+    try { sessionStorage.setItem("ap_pending_order", JSON.stringify(obj)); } catch (e) {}
+  }
+  function clearPendingOrder() {
+    state.pendingOrder = null;
+    try { sessionStorage.removeItem("ap_pending_order"); } catch (e) {}
+  }
+  function restorePendingOrderIfAny() {
+    try {
+      var raw = sessionStorage.getItem("ap_pending_order");
+      if (!raw) return;
+      var saved = JSON.parse(raw);
+      if (saved && saved.expires_at > Date.now() + 5000) {
+        enterQrStage(saved);
+      } else {
+        sessionStorage.removeItem("ap_pending_order");
+      }
+    } catch (e) {}
+  }
+
+  function checkHashDeepLink() {
+    var m = (location.hash || "").match(/#\/(\d+)\/detail/);
+    if (m) {
+      var targetId = Number(m[1]);
+      var found = null;
+      state.products.forEach(function(p) { if (p.prod_id === targetId) found = p; });
+      if (found) openCheckout(found);
+    }
+  }
+
+  /* ==================== LOCAL VAULT & REMOTE ORDER LOOKUP ==================== */
+  function saveToLocalVault(entry) {
+    try {
+      var firstKey = (entry.key || "").split(",")[0].trim();
+      if (/^AP[0-9A-Fa-f]{16}$/.test(firstKey)) {
+        localStorage.setItem("ap_last_key", firstKey.toUpperCase());
+      }
+      if (entry.service) {
+        localStorage.setItem("ap_last_service", entry.service);
+      }
+      var list = JSON.parse(localStorage.getItem("ap_my_keys") || "[]");
+      list = list.filter(function(item) { return item.order_id !== entry.order_id; });
+      list.unshift(entry);
+      localStorage.setItem("ap_my_keys", JSON.stringify(list.slice(0, 15)));
+    } catch (e) {}
+  }
+
+  window.openLookupModal = function() {
+    $("lookup-err").style.display = "none";
+    $("lookup-remote-res").textContent = "";
+    try {
+      var c = localStorage.getItem("ap_buyer_contact") || "";
+      if (c && !$("lookup-contact").value) $("lookup-contact").value = c;
+    } catch (e) {}
+    renderLocalVault();
+    $("lookup-backdrop").classList.add("open");
+  };
+
+  window.closeLookupModal = function() {
+    $("lookup-backdrop").classList.remove("open");
+  };
+
+  function renderLocalVault() {
+    var box = $("local-vault-list");
+    box.textContent = "";
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem("ap_my_keys") || "[]"); } catch (e) {}
+
+    if (!list.length) {
+      var empty = document.createElement("div");
+      empty.style.cssText = "font-size:12.5px;color:var(--text-muted);padding:10px 0;";
+      empty.textContent = "当前浏览器暂无购卡记录";
+      box.appendChild(empty);
+      return;
+    }
+
+    list.forEach(function(item) {
+      box.appendChild(buildKeyResultRow(item.name, item.key, item.time, item.service));
+    });
+  }
+
+  function buildKeyResultRow(prodName, keyStr, timeStr, svc) {
+    var row = document.createElement("div");
+    row.className = "vault-item";
+
+    var left = document.createElement("div");
+    left.style.minWidth = "0";
+    var kEl = document.createElement("div");
+    kEl.className = "vault-key mono";
+    kEl.textContent = keyStr || "暂无卡密";
+    var mEl = document.createElement("div");
+    mEl.className = "vault-meta";
+    mEl.textContent = (prodName || "认证卡密") + (timeStr ? (" · " + timeStr) : "");
+    left.appendChild(kEl);
+    left.appendChild(mEl);
+
+    var right = document.createElement("div");
+    right.style.cssText = "display:flex;gap:6px;flex-shrink:0;";
+    var cpBtn = document.createElement("button");
+    cpBtn.type = "button";
+    cpBtn.className = "btn-ghost";
+    cpBtn.style.padding = "6px 10px";
+    cpBtn.style.fontSize = "12px";
+    cpBtn.textContent = "复制";
+    cpBtn.onclick = function() { copyText(keyStr, "卡密已复制"); };
+
+    var goLink = document.createElement("a");
+    var firstKey = (keyStr || "").split(",")[0].trim();
+    var detectedSvc = svc || detectServiceCode(prodName);
+    goLink.href = "/verify?key=" + encodeURIComponent(firstKey) + (detectedSvc ? "&service=" + encodeURIComponent(detectedSvc) : "");
+    goLink.className = "btn-primary-sm";
+    goLink.style.padding = "6px 10px";
+    goLink.style.fontSize = "12px";
+    goLink.textContent = "去认证 →";
+
+    right.appendChild(cpBtn);
+    right.appendChild(goLink);
+    row.appendChild(left);
+    row.appendChild(right);
+    return row;
+  }
+
+  window.queryRemoteOrder = function() {
+    var errEl = $("lookup-err");
+    var resBox = $("lookup-remote-res");
+    errEl.style.display = "none";
+    resBox.textContent = "";
+
+    var contact = ($("lookup-contact").value || "").trim();
+    if (!contact) {
+      errEl.textContent = "请输入下单时填写的邮箱或手机号";
+      errEl.style.display = "block";
+      return;
+    }
+
+    var btn = $("lookup-btn");
+    btn.disabled = true;
+    btn.textContent = "查询中…";
+
+    fetch("/api/v2/get_order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contact: contact })
+    })
+    .then(function(r) {
+      if (r.status === 429) throw new Error("查询过于频繁，请 1 分钟后再试");
+      if (!r.ok) throw new Error("查询失败，请核对输入信息");
+      return r.text();
+    })
+    .then(function(txt) {
+      if (!txt || txt === "not found") {
+        errEl.textContent = "未查到该联系方式近 2 小时内的已支付订单";
+        errEl.style.display = "block";
+        return;
+      }
+      var data = JSON.parse(txt);
+      if (data && data.card) {
+        resBox.appendChild(buildKeyResultRow(data.name, data.card, data.updatetime, detectServiceCode(data.name)));
+      } else {
+        errEl.textContent = "订单处理中，请稍后再试";
+        errEl.style.display = "block";
+      }
+    })
+    .catch(function(e) {
+      errEl.textContent = e.message || "查询异常，请稍后再试";
+      errEl.style.display = "block";
+    })
+    .finally(function() {
+      btn.disabled = false;
+      btn.textContent = "查询";
+    });
+  };
+
+  /* ==================== UI HELPERS ==================== */
+  window.toggleFaq = function(btn) {
+    var item = btn.closest(".faq-item");
+    if (item) item.classList.toggle("open");
+  };
+
+  window.onBackdropClick = function(e, id) {
+    if (e.target && e.target.id === id) {
+      if (id === "checkout-backdrop" && state.pendingOrder) return; /* Prevent accidental click-outside while scanning QR */
+      $(id).classList.remove("open");
+    }
+  };
+
+  loadSystemAndProducts();
+})();
+</script>
+</body>
+</html>
